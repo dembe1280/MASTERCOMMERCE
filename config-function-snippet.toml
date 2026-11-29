@@ -1,0 +1,4 @@
+# Add this function section to your existing supabase/config.toml.
+# If the file already has other settings, keep them and add this section.
+[functions.mastercommerce-ai]
+verify_jwt = false
