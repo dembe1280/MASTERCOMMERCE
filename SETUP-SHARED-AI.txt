@@ -1,0 +1,34 @@
+MASTERCOMMERCE — GEMINI CONNECTION FIX
+Uses ONLY the existing Supabase project already configured in script.js:
+https://rxqxkwqyozwiilqgkclo.supabase.co
+No second Supabase project is created.
+
+WHAT WAS FIXED
+- Added a password-style Gemini API key field to Owner AI Settings.
+- The owner can save the Gemini key and model/language/teaching preferences for everyone.
+- The Gemini key is stored in a table protected by RLS and is only read by the Edge Function using the service-role key. It is never returned to the browser.
+- Learners' questions are sent through the Edge Function; the frontend no longer checks a missing local mcAISettings.key flag.
+- Added clearer setup/load/API error messages.
+- Added model choices for Gemini API text models listed below.
+
+ONE-TIME SETUP IN THE EXISTING PROJECT
+1. Open the existing Supabase project (the URL above).
+2. In SQL Editor, run supabase/setup-mastercommerce-ai.sql. This is safe to run after the earlier SQL; it adds the missing API-key column.
+3. Deploy supabase/functions/mastercommerce-ai as a Supabase Edge Function named exactly: mastercommerce-ai
+4. Deploy with supabase/config.toml so verify_jwt is disabled for this function. The function validates owner writes using MC_OWNER_CODE; learner requests are public.
+5. In Edge Function Secrets for this same project, set:
+   SUPABASE_URL=https://rxqxkwqyozwiilqgkclo.supabase.co
+   SUPABASE_SERVICE_ROLE_KEY=<service_role secret for this same project>
+   MC_OWNER_CODE=<the exact admin passcode used by /admin>
+   Do NOT add GEMINI_API_KEY as a secret; enter it in the Owner AI Settings screen instead.
+6. Publish the updated index.html, script.js and style.css to your existing hosting.
+7. Open the site, unlock /admin, open Owner AI Settings, paste the Gemini API key from Google AI Studio, choose a model and press Save for everyone.
+
+MODEL OPTIONS
+The selector offers Gemini API text-generation model IDs: Gemini 3.8 Flash, 3.7 Flash, 3.6 Flash, 3.5 Flash, 3.5 Flash-Lite, 3.1 Pro (Preview), Gemini 3 Flash (Preview), Gemini 2.5 Flash and Gemini 2.5 Pro. Model availability can depend on API access and lifecycle status. If a selected model is not enabled for your key, the screen/chat will show Google's error response; choose Gemini 3.8 Flash as the first model to test.
+
+SECURITY
+- Never paste your Gemini API key into script.js or share it publicly.
+- The key is saved server-side in the existing Supabase database table, protected by RLS and service-role access only.
+- Keep SUPABASE_SERVICE_ROLE_KEY and MC_OWNER_CODE private.
+- This package prepares the code and setup files; it does not remotely deploy SQL/functions or publish your website.

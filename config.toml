@@ -1,0 +1,4 @@
+[functions.mastercommerce-ai]
+# The frontend uses the existing Supabase publishable key (not a JWT).
+# Owner writes are separately checked by MC_OWNER_CODE inside the function.
+verify_jwt = false
