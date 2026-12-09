@@ -1,0 +1,96 @@
+/* Mastercommerce Community. Black, white and grey to match the app.
+   The panel sits under the sidebar (900/1000) and above the chat. */
+.cm-panel { --ink: #111111; --muted: #66666e; --line: #e2e2e6; position: fixed; inset: 0; z-index: 500; display: none; flex-direction: column; background: #fff; color: #17171c; }
+.cm-panel.show { display: flex; }
+.cm-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px;
+  padding: env(safe-area-inset-top, 0px) 10px 0; }
+.cm-head strong, .cm-panel h2, .cm-panel h3, .cm-panel h4, .cm-sheet h2 { font-family: Fraunces, Georgia, serif; }
+.cm-head strong { font-size: 18px; }
+.cm-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: transparent; color: inherit; }
+.cm-body { flex: 1; overflow-y: auto; padding: 6px 14px calc(34px + env(safe-area-inset-bottom, 0px)); }
+.cm-wrap { width: min(720px, 100%); margin: 0 auto; }
+
+.cm-svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cm-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.cm-tab { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0 10px; background: transparent;
+  color: var(--muted); font-size: 11.5px; font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.cm-tab.on { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+
+.cm-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 0 20px;
+  border-bottom: 1px solid var(--line); }
+.cm-hero h2 { margin: 0 0 4px; font-size: 26px; }
+.cm-hero p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+.cm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 18px 0 6px; }
+.cm-bar h3 { margin: 0 auto 0 0; font-size: 18px; }
+
+.cm-card { display: block; width: 100%; padding: 16px 0; text-align: left; background: transparent; color: inherit;
+  border-bottom: 1px solid var(--line); }
+.cm-card h4 { margin: 10px 0 5px; font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+.cm-preview { margin: 0 0 10px; font-size: 14px; line-height: 1.5; opacity: .7; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cm-count { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.cm-empty { padding: 36px 12px; color: var(--muted); text-align: center; font-size: 14px; line-height: 1.6; }
+
+.cm-by { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.cm-by > span { opacity: .65; font-size: 12.5px; }
+.cm-by > .cm-avatar { opacity: 1; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; background: rgba(128,128,128,.18); font-weight: 700; font-size: 13px; }
+.cm-by > .cm-badge { opacity: 1; padding: 2px 7px; border: 1px solid currentColor; border-radius: 5px; font-size: 11px; font-weight: 600; }
+
+.cm-post { padding: 14px 0 12px; border-bottom: 1px solid var(--line); }
+.cm-post h2 { margin: 12px 0 6px; font-size: 23px; line-height: 1.25; overflow-wrap: anywhere; }
+.cm-reply { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.cm-text { margin: 8px 0; font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cm-actions { display: flex; gap: 16px; }
+.cm-link { padding: 6px 0; background: transparent; color: inherit; opacity: .65; font-size: 13px; font-weight: 600; }
+
+.cm-main, .cm-soft { padding: 11px 18px; border-radius: 10px; font-size: 14px; font-weight: 650; }
+.cm-main { background: #111111; color: #fff; }
+.cm-soft { background: rgba(128,128,128,.14); color: inherit; }
+.cm-field { display: block; width: 100%; margin: 8px 0; padding: 13px 15px; font: inherit; font-size: 16px;
+  border: 1px solid #d9d9de; border-radius: 10px; background: #fff; color: #17171c; resize: vertical; }
+.cm-label { display: block; font-weight: 650; font-size: 14px; }
+.cm-rules { padding-left: 20px; line-height: 1.6; font-size: 14px; }
+.cm-check { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
+.cm-check input { width: 20px; height: 20px; flex: none; }
+.cm-note { opacity: .7; font-size: 14px; line-height: 1.55; }
+.cm-error { color: #c0392b; font-size: 14px; min-height: 1em; }
+.cm-panel button:focus-visible, .cm-sheet button:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+
+.cm-overlay { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.45); }
+.cm-sheet { width: min(520px, 100%); max-height: 90dvh; overflow-y: auto; padding: 22px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+  border-radius: 16px 16px 0 0; background: #fff; color: #17171c; text-align: center; }
+.cm-sheet h2 { margin: 0; font-size: 22px; }
+.cm-choice { display: block; width: 100%; margin-bottom: 6px; padding: 12px; border-radius: 10px; background: rgba(128,128,128,.12); color: inherit; font-size: 14px; }
+.cm-sheet .cm-field { text-align: left; }
+.cm-sheet .cm-main { display: block; width: 100%; margin-bottom: 4px; background: #17171c; }
+
+body.dark .cm-panel { --ink: #ffffff; --muted: #a0a0a8; --line: #2c2c30; color: #f2f2f2; }
+body.dark .cm-panel .cm-main { background: #fff; color: #111; }
+body.dark .cm-field { background: #1c1c1c; border-color: #3a3a3a; color: #f0f0f0; }
+body.dark .cm-sheet { background: #1c1c1e; color: #f2f2f2; }
+body.dark .cm-sheet .cm-main { background: #fff; color: #111; }
+
+/* ---------- Liquid Glass alignment (v20261210) ----------
+   Same behaviour as before: only touch targets, radii and sheet material
+   are refined so Community matches the rest of the app. */
+.cm-panel { font-family: inherit; }
+.cm-head { padding: env(safe-area-inset-top, 0px) max(10px, env(safe-area-inset-right, 0px)) 0 max(10px, env(safe-area-inset-left, 0px)); }
+.cm-icon { width: 44px; height: 44px; border-radius: 50%; }
+.cm-main, .cm-soft { min-height: 44px; border-radius: 14px; }
+.cm-field { border-radius: 14px; border-color: rgba(15, 20, 35, 0.14); }
+.cm-overlay { background: rgba(18, 22, 36, 0.28); }
+.cm-sheet {
+  border-radius: 28px 28px 0 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.82));
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 0 0 .5px rgba(15,20,35,.10), inset 0 1px 0 rgba(255,255,255,.95), 0 -12px 48px rgba(20,28,50,.16);
+}
+body.dark .cm-sheet {
+  background: linear-gradient(180deg, rgba(52,52,60,.92), rgba(30,30,36,.88));
+  box-shadow: 0 0 0 .5px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.14), 0 -12px 48px rgba(0,0,0,.5);
+}
+@media (min-width: 640px) { .cm-sheet { border-radius: 28px; margin-bottom: 24px; } .cm-overlay { align-items: center; } }
+@media (prefers-reduced-transparency: reduce) { .cm-sheet { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; } body.dark .cm-sheet { background: #1c1c1e; } }

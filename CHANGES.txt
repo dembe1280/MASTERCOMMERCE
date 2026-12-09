@@ -1,0 +1,11 @@
+Mastercommerce Liquid Glass redesign
+Replace these 5 files in your project (same names). Other files (business.js, mc-api.js,
+manifest.json, icon.PNG, privacy.html, terms.html, CNAME) are untouched.
+
+index.html : new drawer/header/composer markup, viewport now allows zoom + safe areas,
+             cache-bust versions bumped, malformed welcome block repaired, tagline added.
+style.css  : new design system (light + dark), glass surfaces; calculator/usage/voice/table styles kept.
+script.js  : removed injected !important glass stylesheet; removed zoom blockers; fixed background
+             class clean-up (17 options); calmer welcome animation; keyboard-aware viewport;
+             default background for new/reset users is Pearl (saved choices unchanged).
+community.css/js : community.css gets small glass refinements; community.js unchanged.

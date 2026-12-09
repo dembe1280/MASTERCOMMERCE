@@ -1,0 +1,2943 @@
+/* ==========================================
+   MASTERCOMMERCE
+   MAIN STYLES  ·  Liquid Glass (light-first)
+
+   Structure
+   1.  Design tokens (light + dark)
+   2.  Base
+   3.  Glass surfaces
+   4.  Header, drawer, welcome, composer
+   5.  Chat messages (kept from the previous version)
+   6.  Modals + settings
+   7.  Calculator, usage dashboard, voice, tables (kept)
+   8.  Responsive + accessibility
+========================================== */
+
+
+/* ==========================================
+   1. TOKENS
+========================================== */
+
+:root {
+    /* Accent: used sparingly (send button, focus rings, selected state) */
+    --accent: #0a62ff;
+    --accent-soft: rgba(10, 98, 255, 0.09);
+
+    /* Text */
+    --text: #0b0b0d;
+    --text-2: rgba(60, 60, 67, 0.74);
+    --text-3: rgba(60, 60, 67, 0.50);
+
+    /* Page */
+    --page-bg: #f5f5f7;
+    --ambient-a: rgba(255, 255, 255, 0.95);
+    --ambient-b: rgba(96, 126, 190, 0.11);
+    --ambient-c: rgba(120, 130, 155, 0.13);
+
+    /* Glass material */
+    --glass-blur: blur(24px) saturate(180%);
+    --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.46));
+    --glass-fill-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.70));
+    --glass-edge: rgba(255, 255, 255, 0.75);          /* bright inner rim */
+    --glass-rim: rgba(15, 20, 35, 0.10);              /* thin outer hairline */
+    --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 20, 35, 0.04);
+    --glass-shadow: 0 12px 32px rgba(20, 28, 50, 0.10), 0 2px 6px rgba(20, 28, 50, 0.05);
+    --glass-shadow-lg: 0 24px 64px rgba(20, 28, 50, 0.18), 0 4px 14px rgba(20, 28, 50, 0.07);
+
+    --hairline: rgba(15, 20, 35, 0.08);
+    --fill-hover: rgba(15, 20, 35, 0.055);
+    --fill-press: rgba(15, 20, 35, 0.09);
+    --fill-quiet: rgba(15, 20, 35, 0.045);
+
+    --bubble-user: #e9e9ee;
+    --scrim: rgba(18, 22, 36, 0.24);
+
+    /* Geometry */
+    --header-h: 60px;
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --input-bottom: max(10px, calc(var(--safe-b) + 6px));
+    --composer-space: calc(var(--input-bottom) + 88px);
+    --content-w: 780px;
+
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body.dark {
+    --accent: #3d8bff;
+    --accent-soft: rgba(61, 139, 255, 0.18);
+
+    --text: #f4f4f6;
+    --text-2: rgba(235, 235, 245, 0.68);
+    --text-3: rgba(235, 235, 245, 0.42);
+
+    --page-bg: #0e0e10;
+    --ambient-a: rgba(255, 255, 255, 0.045);
+    --ambient-b: rgba(70, 100, 170, 0.14);
+    --ambient-c: rgba(90, 100, 130, 0.12);
+
+    --glass-fill: linear-gradient(180deg, rgba(58, 58, 66, 0.62), rgba(34, 34, 40, 0.50));
+    --glass-fill-strong: linear-gradient(180deg, rgba(52, 52, 60, 0.90), rgba(30, 30, 36, 0.84));
+    --glass-edge: rgba(255, 255, 255, 0.16);
+    --glass-rim: rgba(255, 255, 255, 0.10);
+    --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+    --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.30);
+    --glass-shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.6), 0 4px 14px rgba(0, 0, 0, 0.35);
+
+    --hairline: rgba(255, 255, 255, 0.10);
+    --fill-hover: rgba(255, 255, 255, 0.08);
+    --fill-press: rgba(255, 255, 255, 0.13);
+    --fill-quiet: rgba(255, 255, 255, 0.06);
+
+    --bubble-user: #2a2a2f;
+    --scrim: rgba(0, 0, 0, 0.5);
+}
+
+
+/* ==========================================
+   2. BASE
+========================================== */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Text",
+        "Segoe UI",
+        Roboto,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+
+    background: var(--page-bg);
+    color: var(--text);
+
+    overflow: hidden;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+button,
+textarea,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+    touch-action: manipulation;   /* removes the 300ms tap delay without blocking pinch-zoom */
+}
+
+textarea {
+    font-size: 16px;               /* 16px stops iOS from zooming into the field on focus */
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* ==========================================
+   APP
+========================================== */
+
+#app {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    height: var(--vvh, 100dvh);       /* shrinks with the on-screen keyboard (see script.js) */
+
+    display: flex;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   3. GLASS SURFACES
+   One recipe, reused: translucent fill, backdrop blur, a bright inner
+   rim, a faint outer hairline and a soft shadow.
+========================================== */
+
+.glass,
+.sidebar.open,
+.input-wrapper,
+.plus-menu,
+.modal-box,
+.header {
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+/* No backdrop-filter support (old browsers): fall back to a near-solid surface */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+        --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(250, 250, 252, 0.95));
+        --glass-fill-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(250, 250, 252, 0.98));
+    }
+    body.dark {
+        --glass-fill: linear-gradient(180deg, rgba(40, 40, 46, 0.97), rgba(30, 30, 36, 0.96));
+        --glass-fill-strong: linear-gradient(180deg, rgba(40, 40, 46, 0.99), rgba(30, 30, 36, 0.98));
+    }
+}
+
+/* Respect "reduce transparency" system setting */
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(250, 250, 252, 0.97));
+        --glass-fill-strong: var(--glass-fill);
+    }
+    body.dark {
+        --glass-fill: linear-gradient(180deg, rgba(40, 40, 46, 0.98), rgba(30, 30, 36, 0.97));
+        --glass-fill-strong: var(--glass-fill);
+    }
+    .glass,
+    .sidebar.open,
+    .input-wrapper,
+    .plus-menu,
+    .modal-box,
+    .header {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+
+/* ==========================================
+   SIDEBAR (frosted drawer)
+========================================== */
+
+.sidebar {
+    position: fixed;
+    z-index: 1000;
+
+    top: calc(8px + var(--safe-t));
+    left: 8px;
+    bottom: calc(8px + var(--safe-b));
+
+    width: min(330px, calc(100vw - 16px));
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    border-radius: 28px;
+
+    background: var(--glass-fill);
+    box-shadow:
+        0 0 0 0.5px var(--glass-rim),
+        var(--glass-shine),
+        var(--glass-shadow-lg);
+
+    color: var(--text);
+
+    /* closed: fully off-screen and not focusable */
+    transform: translateX(calc(-100% - 24px));
+    visibility: hidden;
+
+    transition:
+        transform 0.34s var(--ease),
+        visibility 0s linear 0.34s;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+
+    transition:
+        transform 0.34s var(--ease),
+        visibility 0s;
+}
+
+.sidebar-top {
+    flex: none;
+
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 14px 12px 10px 18px;
+}
+
+.sidebar-brand {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-brand-text {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.sidebar-brand-text strong {
+    font-size: 16.5px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.sidebar-brand-text span {
+    font-size: 12px;
+    color: var(--text-2);
+    line-height: 1.3;
+}
+
+/* Shared brand tile: the original black "M" */
+.sidebar-logo,
+.brand-mark,
+.welcome-logo,
+.modal-logo {
+    background: #000000;
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+
+    font-weight: 800;
+    letter-spacing: -0.04em;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.10),
+        0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+body.dark .sidebar-logo,
+body.dark .brand-mark,
+body.dark .welcome-logo,
+body.dark .modal-logo {
+    background: #000000;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+        0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar-logo {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 11px;
+
+    font-size: 19px;
+}
+
+.icon-button {
+    flex: none;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: var(--text-2);
+
+    border-radius: 50%;
+
+    transition: background-color 0.15s ease;
+}
+
+.icon-button:hover {
+    background: var(--fill-hover);
+}
+
+.icon-button:active {
+    background: var(--fill-press);
+}
+
+.icon-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.sidebar-nav {
+    flex: none;
+
+    padding: 6px 10px 8px;
+}
+
+.nav-item {
+    width: 100%;
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 0 14px;
+
+    margin-bottom: 2px;
+
+    border-radius: 14px;
+
+    background: transparent;
+    color: var(--text);
+
+    text-align: left;
+
+    font-size: 15.5px;
+    letter-spacing: -0.01em;
+
+    transition: background-color 0.15s ease;
+}
+
+.nav-item:hover {
+    background: var(--fill-hover);
+}
+
+.nav-item:active {
+    background: var(--fill-press);
+}
+
+.nav-item svg {
+    width: 21px;
+    height: 21px;
+
+    flex-shrink: 0;
+
+    color: var(--text-2);
+}
+
+
+/* ==========================================
+   SIDEBAR BOTTOM
+========================================== */
+
+.sidebar-bottom {
+    flex: none;
+
+    padding: 8px 10px 12px;
+
+    border-top: 0.5px solid var(--hairline);
+}
+
+.sidebar-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+
+    margin-bottom: 6px;
+}
+
+.sidebar-action {
+    width: 100%;
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 0 14px;
+
+    margin-top: 2px;
+
+    border-radius: 14px;
+
+    background: transparent;
+    color: var(--text);
+
+    text-align: left;
+
+    font-size: 15px;
+    letter-spacing: -0.01em;
+
+    transition: background-color 0.15s ease;
+}
+
+.sidebar-action[hidden] {
+    display: none;
+}
+
+.sidebar-action:hover {
+    background: var(--fill-hover);
+}
+
+.sidebar-action:active {
+    background: var(--fill-press);
+}
+
+.sidebar-action svg {
+    width: 19px;
+    height: 19px;
+
+    flex-shrink: 0;
+
+    color: var(--text-2);
+}
+
+.sidebar-actions .sidebar-action {
+    margin-top: 0;
+
+    padding: 0 12px;
+
+    background: var(--fill-quiet);
+}
+
+.sidebar-actions .sidebar-action:hover {
+    background: var(--fill-hover);
+}
+
+.sidebar-actions .sidebar-action-primary {
+    background: var(--text);
+    color: var(--page-bg);
+}
+
+.sidebar-actions .sidebar-action-primary svg {
+    color: inherit;
+}
+
+.sidebar-actions .sidebar-action-primary:hover {
+    background: var(--text);
+    opacity: 0.88;
+}
+
+.sidebar-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+
+    padding: 12px 14px 2px;
+}
+
+.sidebar-legal-links a {
+    font-size: 12.5px;
+    color: var(--text-2);
+
+    text-decoration: none;
+
+    padding: 6px 0;
+}
+
+.sidebar-legal-links a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* ==========================================
+   OVERLAY
+   Light scrim, deliberately without blur, so the page stays
+   visible through the drawer's glass.
+========================================== */
+
+.sidebar-overlay {
+    position: fixed;
+    z-index: 900;
+
+    inset: 0;
+
+    background: var(--scrim);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.show {
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+
+/* ==========================================
+   MAIN
+========================================== */
+
+.main {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--page-bg);
+
+    transition:
+        background-color 0.2s ease;
+}
+
+/* A quiet, static ambient light: this is what the glass has to refract.
+   Three very soft radial washes, no shapes, no animation. */
+.main::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(900px 520px at 8% -6%, var(--ambient-a), transparent 62%),
+        radial-gradient(760px 620px at 108% 14%, var(--ambient-b), transparent 64%),
+        radial-gradient(820px 560px at 40% 112%, var(--ambient-c), transparent 66%);
+}
+
+/* hides text sliding under the safe-area strip below the composer */
+.main::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 150;
+
+    height: calc(var(--input-bottom) + 4px);
+
+    pointer-events: none;
+
+    background: linear-gradient(to top, var(--page-bg) 30%, transparent);
+}
+
+
+/* ==========================================
+   HEADER (floating glass bar)
+========================================== */
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 300;
+
+    height: calc(var(--header-h) + var(--safe-t));
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: var(--safe-t) max(14px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.52));
+    box-shadow:
+        inset 0 -0.5px 0 var(--hairline),
+        0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+body.dark .header {
+    background: linear-gradient(180deg, rgba(30, 30, 36, 0.78), rgba(22, 22, 26, 0.58));
+    box-shadow:
+        inset 0 -0.5px 0 var(--hairline);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+}
+
+.brand-mark {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 9px;
+
+    font-size: 17px;
+}
+
+.brand-name {
+    font-size: 17px;
+
+    font-weight: 650;
+
+    letter-spacing: -0.025em;
+}
+
+.menu-button {
+    position: relative;
+    z-index: 301;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--glass-fill);
+    color: var(--text);
+
+    box-shadow:
+        0 0 0 0.5px var(--glass-rim),
+        var(--glass-shine),
+        0 4px 12px rgba(20, 28, 50, 0.08);
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.menu-button:active {
+    transform: scale(0.95);
+}
+
+.menu-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* ==========================================
+   CHAT AREA
+========================================== */
+
+.chat-area {
+    flex: 1;
+
+    position: relative;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    padding-top: calc(var(--header-h) + var(--safe-t));
+    padding-bottom: calc(var(--composer-space) + 12px);
+
+    scroll-behavior: auto;
+}
+
+
+/* ==========================================
+   WELCOME
+========================================== */
+
+.welcome-screen {
+    min-height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px 24px 28px;
+}
+
+.welcome-content {
+    width: min(640px, 100%);
+
+    text-align: center;
+}
+
+.welcome-logo {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 26px;
+
+    border-radius: 17px;
+
+    font-size: 28px;
+}
+
+.welcome-content h1 {
+    margin: 0 auto;
+
+    max-width: 17em;
+
+    font-size: clamp(30px, 6.2vw, 46px);
+    font-weight: 700;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.035em;
+
+    text-wrap: balance;
+}
+
+.welcome-content > p {
+    margin: 14px auto 0;
+
+    max-width: 30em;
+
+    color: var(--text-2);
+
+    font-size: clamp(16px, 2.4vw, 18px);
+
+    line-height: 1.5;
+
+    letter-spacing: -0.012em;
+
+    text-wrap: balance;
+}
+
+.welcome-tagline {
+    margin-top: 30px;
+
+    color: var(--text-3);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    letter-spacing: 0.01em;
+}
+
+/* The subject cards are not shown (as in the previous version) */
+.subject-cards {
+    display: none !important;
+}
+
+
+/* ==========================================
+   CHAT MESSAGES
+========================================== */
+
+.message-row {
+    width: min(var(--content-w), calc(100% - 32px));
+
+    margin: 0 auto;
+
+    display: flex;
+
+    padding: 12px 0;
+}
+
+.message-row.user {
+    justify-content: flex-end;
+}
+
+.message-row.assistant {
+    justify-content: flex-start;
+}
+
+.message {
+    max-width: 84%;
+
+    font-size: 1em;
+
+    line-height: 1.65;
+
+    letter-spacing: -0.005em;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+}
+
+.message.user-message {
+    background: var(--bubble-user);
+
+    padding: 11px 16px;
+
+    border-radius:
+        20px
+        20px
+        6px
+        20px;
+}
+
+.message.assistant-message {
+    width: 100%;
+
+    padding: 4px 0;
+}
+
+.message h2,
+.message h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+
+    letter-spacing: -0.02em;
+}
+
+.message h2 {
+    font-size: 1.28em;
+}
+
+.message h3 {
+    font-size: 1.06em;
+}
+
+.message p {
+    margin: 8px 0;
+}
+
+.message ul {
+    margin: 8px 0;
+
+    padding-left: 22px;
+}
+
+.message ol {
+    margin: 8px 0;
+
+    padding-left: 24px;
+}
+
+.message li {
+    margin: 3px 0;
+
+    line-height: 1.5;
+}
+
+.message ol li::marker {
+    font-weight: 600;
+}
+
+.message h2 + ol,
+.message h2 + ul,
+.message h3 + ol,
+.message h3 + ul,
+.message p + ol,
+.message p + ul {
+    margin-top: 4px;
+}
+
+.message table {
+    border-collapse: collapse;
+
+    margin: 10px 0;
+
+    max-width: 100%;
+
+    display: block;
+
+    overflow-x: auto;
+
+    font-size: 0.93em;
+}
+
+.message th,
+.message td {
+    padding: 6px 10px;
+
+    border: 1px solid rgba(128, 128, 128, 0.35);
+
+    text-align: left;
+}
+
+.message th {
+    background: rgba(128, 128, 128, 0.12);
+}
+
+.message code {
+    padding: 1px 5px;
+
+    border-radius: 5px;
+
+    background: rgba(128, 128, 128, 0.15);
+
+    font-family:
+        "SF Mono",
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+    font-size: 0.92em;
+}
+
+
+/* ==========================================
+   FORMULA
+========================================== */
+
+.formula {
+    margin: 12px 0;
+
+    padding: 12px 14px;
+
+    border-left: 3px solid var(--text);
+
+    border-radius: 0 10px 10px 0;
+
+    background: var(--fill-quiet);
+
+    font-family:
+        "SF Mono",
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+    overflow-x: auto;
+}
+
+
+/* ==========================================
+   EXAMPLE BOX
+========================================== */
+
+.example-box {
+    margin: 14px 0;
+
+    padding: 14px;
+
+    border: 0.5px solid var(--glass-rim);
+
+    border-radius: 14px;
+
+    background: var(--fill-quiet);
+}
+
+
+/* ==========================================
+   THINKING
+========================================== */
+
+.thinking {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--text-2);
+
+    font-size: 14px;
+}
+
+.thinking-dot {
+    width: 5px;
+    height: 5px;
+
+    background: var(--text-2);
+
+    border-radius: 50%;
+
+    animation: thinking 1.2s infinite;
+}
+
+.thinking-dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.thinking-dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes thinking {
+
+    0%,
+    60%,
+    100% {
+        opacity: 0.25;
+    }
+
+    30% {
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================
+   COMPOSER (glass chat input)
+   .input-area stays the positioned container: script.js mounts the
+   symbol bar and the document tray inside it.
+========================================== */
+
+.input-area {
+    position: absolute;
+
+    z-index: 200;
+
+    left: 50%;
+    bottom: var(--input-bottom);
+
+    transform: translateX(-50%);
+
+    width: min(var(--content-w), calc(100% - 24px));
+}
+
+.input-wrapper {
+    min-height: 58px;
+
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+
+    padding: 7px;
+
+    background: var(--glass-fill);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 0 0 0.5px var(--glass-rim),
+        var(--glass-shine),
+        var(--glass-shadow);
+
+    transition:
+        box-shadow 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+    box-shadow:
+        0 0 0 0.5px var(--glass-rim),
+        0 0 0 3px var(--accent-soft),
+        var(--glass-shine),
+        var(--glass-shadow);
+}
+
+.input-plus,
+.send-button {
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: var(--text);
+
+    transition:
+        background-color 0.15s ease,
+        transform 0.15s ease,
+        opacity 0.15s ease;
+}
+
+.input-plus:hover {
+    background: var(--fill-hover);
+}
+
+.input-plus:active,
+.send-button:active {
+    transform: scale(0.93);
+}
+
+.input-plus svg,
+.send-button svg {
+    width: 21px;
+    height: 21px;
+}
+
+#questionInput {
+    flex: 1;
+
+    min-width: 0;
+
+    min-height: 44px;
+    max-height: 180px;
+
+    resize: none;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    padding: 11px 6px;
+
+    color: var(--text);
+
+    font-size: 16px;
+    line-height: 22px;
+
+    letter-spacing: -0.012em;
+
+    overflow-y: auto;
+}
+
+#questionInput::placeholder {
+    color: var(--text-3);
+}
+
+.send-button {
+    background: var(--accent);
+
+    color: #ffffff;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 2px 6px rgba(10, 98, 255, 0.28);
+}
+
+.send-button:hover {
+    filter: brightness(1.06);
+}
+
+/* Quiet the send button while the field is empty (progressive enhancement) */
+.input-wrapper:has(#questionInput:placeholder-shown) .send-button {
+    background: var(--fill-press);
+
+    color: var(--text-3);
+
+    box-shadow: none;
+}
+
+
+/* ==========================================
+   PLUS MENU
+========================================== */
+
+.plus-menu {
+    position: absolute;
+
+    left: 2px;
+    bottom: 70px;
+
+    width: 228px;
+
+    padding: 6px;
+
+    background: var(--glass-fill-strong);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 0 0.5px var(--glass-rim),
+        var(--glass-shine),
+        var(--glass-shadow-lg);
+
+    opacity: 0;
+
+    transform:
+        translateY(8px)
+        scale(0.97);
+
+    transform-origin: 20px 100%;
+
+    pointer-events: none;
+
+    visibility: hidden;
+
+    transition:
+        opacity 0.18s ease,
+        transform 0.22s var(--ease),
+        visibility 0s linear 0.22s;
+}
+
+.plus-menu.show {
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    pointer-events: auto;
+
+    visibility: visible;
+
+    transition:
+        opacity 0.18s ease,
+        transform 0.22s var(--ease),
+        visibility 0s;
+}
+
+.plus-option {
+    width: 100%;
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0 12px;
+
+    border-radius: 16px;
+
+    background: transparent;
+
+    color: var(--text);
+
+    text-align: left;
+
+    font-size: 15px;
+    letter-spacing: -0.01em;
+
+    transition: background-color 0.15s ease;
+}
+
+.plus-option:hover {
+    background: var(--fill-hover);
+}
+
+.plus-option:active {
+    background: var(--fill-press);
+}
+
+.plus-option svg {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    color: var(--text-2);
+}
+
+
+/* ==========================================
+   TOAST
+========================================== */
+
+.feature-toast {
+    position: absolute;
+
+    left: 50%;
+    bottom: 76px;
+
+    transform:
+        translate(-50%, 10px);
+
+    padding: 10px 16px;
+
+    background: rgba(20, 20, 24, 0.9);
+
+    color: #ffffff;
+
+    border-radius: 999px;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.feature-toast.show {
+    opacity: 1;
+
+    transform:
+        translate(-50%, 0);
+}
+
+
+/* ==========================================
+   MODALS (glass sheets)
+========================================== */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: calc(16px + var(--safe-t)) 16px calc(16px + var(--safe-b));
+
+    background: var(--scrim);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 0.22s ease,
+        visibility 0.22s ease;
+}
+
+.modal.show {
+    opacity: 1;
+
+    visibility: visible;
+}
+
+.modal-box {
+    position: relative;
+
+    width: min(520px, 100%);
+
+    max-height: 100%;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    padding: 30px;
+
+    border-radius: 28px;
+
+    background: var(--glass-fill-strong);
+
+    color: var(--text);
+
+    box-shadow:
+        0 0 0 0.5px var(--glass-rim),
+        var(--glass-shine),
+        var(--glass-shadow-lg);
+
+    transform: translateY(10px) scale(0.985);
+
+    transition: transform 0.3s var(--ease);
+}
+
+.modal.show .modal-box {
+    transform: none;
+}
+
+.modal-close {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--text-2);
+
+    font-size: 26px;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    background: var(--fill-hover);
+}
+
+.modal-logo {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 14px;
+
+    margin-bottom: 18px;
+
+    font-size: 23px;
+}
+
+.modal-box h2 {
+    margin: 0 0 12px;
+
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.modal-box > p {
+    color: var(--text-2);
+
+    line-height: 1.6;
+}
+
+.developer-info {
+    margin-top: 22px;
+
+    padding-top: 6px;
+
+    border-top: 0.5px solid var(--hairline);
+}
+
+.developer-info p {
+    margin: 14px 0;
+
+    line-height: 1.5;
+
+    font-size: 15px;
+}
+
+.developer-info strong {
+    color: var(--text-2);
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+
+/* ==========================================
+   SETTINGS
+========================================== */
+
+.setting-group {
+    margin-top: 24px;
+}
+
+.setting-group > label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-weight: 650;
+
+    font-size: 14px;
+
+    letter-spacing: -0.01em;
+}
+
+.setting-buttons {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.setting-buttons button {
+    min-height: 40px;
+
+    padding: 9px 14px;
+
+    border-radius: 12px;
+
+    background: var(--fill-quiet);
+
+    color: var(--text);
+
+    font-size: 13.5px;
+
+    box-shadow: inset 0 0 0 0.5px var(--glass-rim);
+
+    transition:
+        transform 0.15s ease,
+        background-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.setting-buttons button:hover {
+    background: var(--fill-hover);
+}
+
+/* Current choice, derived from the classes script.js already sets on <body> */
+body:not(.dark) .setting-buttons button[data-theme="light"],
+body.dark .setting-buttons button[data-theme="dark"],
+body.font-small .setting-buttons button[data-font="small"],
+body.font-medium .setting-buttons button[data-font="medium"],
+body.font-large .setting-buttons button[data-font="large"],
+body.reduced-motion #motionButton,
+body.background-white .setting-buttons button[data-background="white"],
+body.background-gray .setting-buttons button[data-background="gray"],
+body.background-pearl .setting-buttons button[data-background="pearl"],
+body.background-slate .setting-buttons button[data-background="slate"],
+body.background-warm .setting-buttons button[data-background="warm"],
+body.background-cream .setting-buttons button[data-background="cream"],
+body.background-sand .setting-buttons button[data-background="sand"],
+body.background-peach .setting-buttons button[data-background="peach"],
+body.background-blue .setting-buttons button[data-background="blue"],
+body.background-sky .setting-buttons button[data-background="sky"],
+body.background-ice .setting-buttons button[data-background="ice"],
+body.background-green .setting-buttons button[data-background="green"],
+body.background-mint .setting-buttons button[data-background="mint"],
+body.background-lavender .setting-buttons button[data-background="lavender"],
+body.background-lilac .setting-buttons button[data-background="lilac"],
+body.background-rose .setting-buttons button[data-background="rose"],
+body.background-pink .setting-buttons button[data-background="pink"] {
+    box-shadow:
+        inset 0 0 0 1.5px var(--accent);
+}
+
+
+/* ==========================================
+   BACKGROUND COLOUR BUTTONS
+========================================== */
+
+.setting-buttons button[data-background] {
+    min-width: 78px;
+}
+
+.setting-buttons button[data-background="white"] { background: #ffffff; color: #111; }
+.setting-buttons button[data-background="gray"] { background: #f4f4f4; color: #111; }
+.setting-buttons button[data-background="warm"] { background: #faf7f1; color: #111; }
+.setting-buttons button[data-background="blue"] { background: #f3f7fb; color: #111; }
+.setting-buttons button[data-background="green"] { background: #f3f8f4; color: #111; }
+.setting-buttons button[data-background="lavender"] { background: #f6f3fa; color: #111; }
+.setting-buttons button[data-background="rose"] { background: #fff4f6; color: #111; }
+.setting-buttons button[data-background="peach"] { background: #fff6ef; color: #111; }
+.setting-buttons button[data-background="cream"] { background: #fffdf3; color: #111; }
+.setting-buttons button[data-background="sky"] { background: #eef8ff; color: #111; }
+.setting-buttons button[data-background="mint"] { background: #effbf6; color: #111; }
+.setting-buttons button[data-background="sand"] { background: #f8f3e8; color: #111; }
+.setting-buttons button[data-background="pink"] { background: #fff0f7; color: #111; }
+.setting-buttons button[data-background="slate"] { background: #f1f4f7; color: #111; }
+.setting-buttons button[data-background="pearl"] { background: #f5f5f7; color: #111; }
+.setting-buttons button[data-background="ice"] { background: #f2faff; color: #111; }
+.setting-buttons button[data-background="lilac"] { background: #f8f3ff; color: #111; }
+
+.setting-buttons button[data-background]:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        inset 0 0 0 0.5px var(--glass-rim),
+        0 4px 12px rgba(20, 28, 50, 0.08);
+}
+
+
+/* ==========================================
+   RESET SETTINGS
+========================================== */
+
+.reset-settings {
+    width: 100%;
+    min-height: 48px;
+
+    margin-top: 26px;
+
+    padding: 12px;
+
+    border-radius: 14px;
+
+    background: var(--text);
+
+    color: var(--page-bg);
+
+    font-size: 14.5px;
+    font-weight: 600;
+
+    letter-spacing: -0.01em;
+}
+
+.reset-settings:hover {
+    opacity: 0.88;
+}
+
+
+/* ==========================================
+   BACKGROUNDS
+   The user's background choice sets --page-bg; the ambient light
+   and every glass surface sit on top of it.
+========================================== */
+
+body.background-white { --page-bg: #ffffff; }
+body.background-gray { --page-bg: #f2f2f4; }
+body.background-warm { --page-bg: #faf7f1; }
+body.background-blue { --page-bg: #f3f7fb; }
+body.background-green { --page-bg: #f3f8f4; }
+body.background-lavender { --page-bg: #f6f3fa; }
+body.background-rose { --page-bg: #fff4f6; }
+body.background-peach { --page-bg: #fff6ef; }
+body.background-cream { --page-bg: #fffdf3; }
+body.background-sky { --page-bg: #eef8ff; }
+body.background-mint { --page-bg: #effbf6; }
+body.background-sand { --page-bg: #f8f3e8; }
+body.background-pink { --page-bg: #fff0f7; }
+body.background-slate { --page-bg: #f1f4f7; }
+body.background-pearl { --page-bg: #f5f5f7; }
+body.background-ice { --page-bg: #f2faff; }
+body.background-lilac { --page-bg: #f8f3ff; }
+
+/* dark mode always wins over a light background choice */
+body.dark { --page-bg: #0e0e10; }
+
+
+/* ==========================================
+   FONT SIZES
+========================================== */
+
+body.font-small {
+    font-size: 14px;
+}
+
+body.font-medium {
+    font-size: 16px;
+}
+
+body.font-large {
+    font-size: 18px;
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+    animation-duration: 0.001ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.001ms !important;
+
+    scroll-behavior: auto !important;
+}
+
+
+/* ==========================================
+   CALCULATOR
+========================================== */
+
+.calculator-box {
+    width: min(560px, 100%);
+}
+
+.calc-tabs {
+    display: flex;
+
+    gap: 6px;
+
+    margin: 6px 0 16px;
+
+    padding: 4px;
+
+    background: #f2f2f2;
+
+    border-radius: 12px;
+}
+
+.calc-tab-btn {
+    flex: 1;
+
+    padding: 9px 10px;
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: #444444;
+
+    font-size: 13.5px;
+
+    font-weight: 600;
+}
+
+.calc-tab-btn.active {
+    background: #ffffff;
+
+    color: #111111;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.calc-panel {
+    display: none;
+}
+
+.calc-panel.active {
+    display: block;
+}
+
+.calc-display {
+    background: #f6f6f6;
+
+    border: 1px solid #e6e6e6;
+
+    border-radius: 12px;
+
+    padding: 10px 14px 14px;
+
+    margin-bottom: 12px;
+}
+
+.calc-history {
+    min-height: 0;
+
+    max-height: 66px;
+
+    overflow-y: auto;
+
+    color: #8a8a8a;
+
+    font-size: 12.5px;
+
+    line-height: 1.5;
+}
+
+.calc-history-row {
+    cursor: pointer;
+
+    padding: 1px 0;
+}
+
+.calc-history-row:hover {
+    color: #444444;
+}
+
+.calc-input {
+    margin-top: 4px;
+
+    font-size: 26px;
+
+    font-weight: 600;
+
+    text-align: right;
+
+    overflow-x: auto;
+
+    white-space: nowrap;
+
+    font-family: "SFMono-Regular", Consolas, monospace;
+}
+
+.calc-sci-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 7px;
+}
+
+.calc-btn {
+    height: 46px;
+
+    border-radius: 10px;
+
+    background: #f2f2f2;
+
+    color: #171717;
+
+    font-size: 14.5px;
+
+    font-weight: 600;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background-color 0.12s ease, transform 0.08s ease;
+}
+
+.calc-btn:hover {
+    background: #e7e7e7;
+}
+
+.calc-btn:active {
+    transform: scale(0.96);
+}
+
+.calc-btn-fn {
+    background: #ebebeb;
+
+    color: #333333;
+
+    font-size: 13px;
+}
+
+.calc-btn-mem {
+    background: #eef2ff;
+
+    color: #33418a;
+
+    font-size: 13px;
+}
+
+.calc-btn-op {
+    background: #111111;
+
+    color: #ffffff;
+}
+
+.calc-btn-op:hover {
+    background: #2b2b2b;
+}
+
+.calc-btn-eq {
+    background: #111111;
+
+    color: #ffffff;
+
+    grid-row: span 2;
+}
+
+.calc-btn-eq:hover {
+    background: #2b2b2b;
+}
+
+.calc-btn-zero {
+    grid-column: span 2;
+}
+
+
+/* ---- Financial calculator ---- */
+
+.calc-fin-tabs {
+    display: flex;
+
+    gap: 6px;
+
+    margin-bottom: 16px;
+
+    flex-wrap: wrap;
+}
+
+.calc-fin-tab-btn {
+    padding: 8px 12px;
+
+    border-radius: 9px;
+
+    background: #f2f2f2;
+
+    color: #333333;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.calc-fin-tab-btn.active {
+    background: #111111;
+
+    color: #ffffff;
+}
+
+.calc-fin-panel {
+    display: none;
+}
+
+.calc-fin-panel.active {
+    display: block;
+}
+
+.calc-note {
+    color: #777777;
+
+    font-size: 12.5px;
+
+    line-height: 1.55;
+
+    margin: 0 0 14px;
+}
+
+.calc-form-row {
+    margin-bottom: 12px;
+}
+
+.calc-form-row label,
+.calc-form-field label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 12.5px;
+
+    font-weight: 650;
+
+    color: #444444;
+}
+
+.calc-form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+}
+
+.calc-input-field,
+.calc-select {
+    width: 100%;
+
+    padding: 10px 11px;
+
+    border-radius: 9px;
+
+    border: 1px solid #dcdcdc;
+
+    background: #ffffff;
+
+    color: #111111;
+
+    font-size: 14px;
+}
+
+.calc-input-field:focus,
+.calc-select:focus {
+    outline: none;
+
+    border-color: #999999;
+}
+
+.calc-calc-btn {
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    background: #111111;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 650;
+
+    margin-top: 2px;
+}
+
+.calc-calc-btn:hover {
+    background: #2b2b2b;
+}
+
+.calc-calc-btn-secondary {
+    background: #f2f2f2;
+
+    color: #171717;
+
+    margin-top: 12px;
+}
+
+.calc-calc-btn-secondary:hover {
+    background: #e7e7e7;
+}
+
+.calc-result {
+    margin-top: 14px;
+
+    padding: 13px 14px;
+
+    border-radius: 10px;
+
+    background: #fafafa;
+
+    border: 1px solid #e4e4e4;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+.calc-result:empty {
+    display: none;
+}
+
+.calc-error {
+    color: #b23b3b;
+
+    margin: 0;
+}
+
+.calc-amort-wrap {
+    margin-top: 14px;
+
+    max-height: 320px;
+
+    overflow-y: auto;
+
+    overflow-x: auto;
+
+    border: 1px solid #e4e4e4;
+
+    border-radius: 10px;
+}
+
+.calc-amort-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 12.5px;
+}
+
+.calc-amort-table th,
+.calc-amort-table td {
+    padding: 8px 10px;
+
+    text-align: right;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.calc-amort-table th:first-child,
+.calc-amort-table td:first-child {
+    text-align: left;
+}
+
+.calc-amort-table thead th {
+    position: sticky;
+
+    top: 0;
+
+    background: #f6f6f6;
+
+    font-weight: 650;
+}
+
+
+/* ---- Calculator dark mode ---- */
+
+body.dark .calc-tabs {
+    background: #202020;
+}
+
+body.dark .calc-tab-btn {
+    color: #bbbbbb;
+}
+
+body.dark .calc-tab-btn.active {
+    background: #2c2c2c;
+
+    color: #ffffff;
+}
+
+body.dark .calc-display {
+    background: #191919;
+
+    border-color: #303030;
+}
+
+body.dark .calc-history {
+    color: #888888;
+}
+
+body.dark .calc-history-row:hover {
+    color: #dddddd;
+}
+
+body.dark .calc-btn {
+    background: #232323;
+
+    color: #f0f0f0;
+}
+
+body.dark .calc-btn:hover {
+    background: #2d2d2d;
+}
+
+body.dark .calc-btn-fn {
+    background: #262626;
+
+    color: #cfcfcf;
+}
+
+body.dark .calc-btn-mem {
+    background: #1c2340;
+
+    color: #b7c1ff;
+}
+
+body.dark .calc-btn-op {
+    background: #ffffff;
+
+    color: #111111;
+}
+
+body.dark .calc-btn-op:hover {
+    background: #e2e2e2;
+}
+
+body.dark .calc-btn-eq {
+    background: #ffffff;
+
+    color: #111111;
+}
+
+body.dark .calc-btn-eq:hover {
+    background: #e2e2e2;
+}
+
+body.dark .calc-fin-tab-btn {
+    background: #232323;
+
+    color: #dddddd;
+}
+
+body.dark .calc-fin-tab-btn.active {
+    background: #ffffff;
+
+    color: #111111;
+}
+
+body.dark .calc-note {
+    color: #999999;
+}
+
+body.dark .calc-form-row label,
+body.dark .calc-form-field label {
+    color: #bbbbbb;
+}
+
+body.dark .calc-input-field,
+body.dark .calc-select {
+    background: #1c1c1c;
+
+    border-color: #3a3a3a;
+
+    color: #f0f0f0;
+}
+
+body.dark .calc-calc-btn {
+    background: #ffffff;
+
+    color: #111111;
+}
+
+body.dark .calc-calc-btn:hover {
+    background: #e2e2e2;
+}
+
+body.dark .calc-calc-btn-secondary {
+    background: #232323;
+
+    color: #f0f0f0;
+}
+
+body.dark .calc-calc-btn-secondary:hover {
+    background: #2d2d2d;
+}
+
+body.dark .calc-result {
+    background: #191919;
+
+    border-color: #303030;
+}
+
+body.dark .calc-amort-wrap {
+    border-color: #303030;
+}
+
+body.dark .calc-amort-table th,
+body.dark .calc-amort-table td {
+    border-color: #2a2a2a;
+}
+
+body.dark .calc-amort-table thead th {
+    background: #1c1c1c;
+}
+
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cfcfcf;
+
+    border-radius: 10px;
+}
+
+body.dark ::-webkit-scrollbar-thumb {
+    background: #444444;
+}
+
+
+.message pre {
+    margin: 10px 0;
+
+    padding: 12px 14px;
+
+    overflow-x: auto;
+
+    border-radius: 10px;
+
+    background: rgba(128, 128, 128, 0.12);
+
+    font-size: 13px;
+
+    line-height: 1.55;
+
+    white-space: pre;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.message pre code {
+    padding: 0;
+
+    background: none;
+
+    font-size: inherit;
+}
+
+
+/* ==========================================
+   USAGE DASHBOARD
+========================================== */
+
+.mcu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.mcu-card {
+    width: min(560px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 18px 18px 22px;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #111111;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    -webkit-overflow-scrolling: touch;
+}
+
+.mcu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mcu-head h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.mcu-close {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(128, 128, 128, 0.15);
+    color: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.mcu-range {
+    display: flex;
+    gap: 6px;
+    margin: 12px 0 4px;
+}
+
+.mcu-range button {
+    flex: 1;
+    padding: 8px 0;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.mcu-range button.on {
+    border-color: #111111;
+    background: #111111;
+    color: #ffffff;
+}
+
+.mcu-body h3 {
+    margin: 20px 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.65;
+}
+
+.mcu-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.mcu-tile {
+    padding: 12px 10px;
+    border-radius: 12px;
+    background: rgba(128, 128, 128, 0.1);
+}
+
+.mcu-tile b {
+    display: block;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.mcu-tile span {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.mcu-tile.warn b {
+    color: #c0392b;
+}
+
+.mcu-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 110px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.mcu-bar {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    min-width: 2px;
+}
+
+.mcu-bar i {
+    display: block;
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    background: #111111;
+}
+
+.mcu-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+.mcu-note {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+.mcu-row {
+    display: grid;
+    grid-template-columns: 7.5em 1fr 3em;
+    gap: 8px;
+    align-items: center;
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.mcu-row b {
+    text-align: right;
+}
+
+.mcu-meter {
+    height: 8px;
+    border-radius: 99px;
+    background: rgba(128, 128, 128, 0.18);
+    overflow: hidden;
+}
+
+.mcu-meter i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: #111111;
+}
+
+.mcu-list {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 14px;
+}
+
+ul.mcu-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.mcu-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+}
+
+.mcu-list small {
+    opacity: 0.6;
+}
+
+.mcu-empty {
+    margin: 14px 0;
+    font-size: 14px;
+    opacity: 0.75;
+}
+
+.mcu-foot {
+    margin: 20px 0 0;
+    font-size: 12px;
+    opacity: 0.55;
+}
+
+body.dark .mcu-card {
+    background: #1c1c1e;
+    color: #f2f2f2;
+}
+
+body.dark .mcu-range button.on {
+    border-color: #f2f2f2;
+    background: #f2f2f2;
+    color: #111111;
+}
+
+body.dark .mcu-bar i,
+body.dark .mcu-meter i {
+    background: #f2f2f2;
+}
+
+
+/* ==========================================
+   VOICE: mic button + Listen button
+========================================== */
+
+.input-mic:hover {
+    background: #f2f2f2;
+}
+
+.input-mic.listening {
+    background: #d93025;
+    color: #ffffff;
+    animation: mcMicPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes mcMicPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.45); }
+    50% { box-shadow: 0 0 0 8px rgba(217, 48, 37, 0); }
+}
+
+.msg-actions {
+    margin-top: 12px;
+}
+
+.msg-listen {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px 6px 10px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.msg-listen svg {
+    width: 16px;
+    height: 16px;
+}
+
+.msg-listen.on {
+    border-color: #111111;
+    background: #111111;
+    color: #ffffff;
+}
+
+body.dark .input-mic:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+body.dark .msg-listen.on {
+    border-color: #f2f2f2;
+    background: #f2f2f2;
+    color: #111111;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .input-mic.listening {
+        animation: none;
+    }
+}
+
+
+/* ==========================================
+   TABLE FIXES (financial statements, journals, ledgers)
+   - overflow-wrap:anywhere on .message squeezed table columns until words broke in half
+   - the generic ".message table" rule (display:block) broke the table layout
+========================================== */
+.message .mc-tw table.mc-t {
+    display: table;
+    width: 100%;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.message .mc-tw table.mc-t th,
+.message .mc-tw table.mc-t td {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.message .mc-tw table.mc-t td.d {
+    min-width: 11em;
+    white-space: normal;
+}
+
+.message .mc-tw {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+}
+
+/* keeps long answers cheap to draw while they stream in */
+.message-row {
+    contain: layout style;
+}
+
+
+
+
+/* ==========================================
+   VOICE (mic sits in the composer; script.js injects it)
+========================================== */
+
+.input-mic.listening {
+    background: #ff3b30;
+    color: #ffffff;
+}
+
+body.dark .input-mic:hover {
+    background: var(--fill-hover);
+}
+
+
+/* ==========================================
+   ACCOUNT: chat history, log in / log out
+========================================== */
+
+#mcUserBox[hidden],
+#loginButton[hidden],
+#logoutButton[hidden] {
+    display: none !important;
+}
+
+.mc-hist {
+    flex: 1 1 140px;
+    min-height: 140px;
+
+    padding: 6px 10px 6px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    border-top: 0.5px solid var(--hairline);
+}
+
+.mc-hist-title {
+    padding: 10px 14px 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    color: var(--text-2);
+}
+
+.mc-hist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mc-hist-item {
+    display: flex;
+    align-items: center;
+
+    border-radius: 14px;
+
+    transition: background-color 0.15s ease;
+}
+
+.mc-hist-item:hover {
+    background: var(--fill-hover);
+}
+
+.mc-hist-item.active {
+    background: var(--fill-press);
+}
+
+.mc-hist-open {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 11px 14px;
+
+    background: transparent;
+    color: var(--text);
+
+    text-align: left;
+
+    font-size: 14.5px;
+    letter-spacing: -0.01em;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mc-hist-del {
+    flex: none;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--text);
+
+    font-size: 20px;
+    line-height: 1;
+
+    opacity: 0.45;
+}
+
+.mc-hist-del:hover {
+    opacity: 1;
+}
+
+.mc-hist-empty {
+    padding: 8px 14px;
+
+    font-size: 13px;
+    line-height: 1.45;
+
+    color: var(--text-2);
+}
+
+.mc-userbox {
+    margin: 4px 4px 6px;
+    padding: 11px 14px;
+
+    border-radius: 14px;
+
+    background: var(--fill-quiet);
+    box-shadow: inset 0 0 0 0.5px var(--glass-rim);
+
+    color: var(--text-2);
+
+    font-size: 13px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   RESPONSIVE: phones
+========================================== */
+
+@media (max-width: 800px) {
+
+    :root {
+        --header-h: 56px;
+        --composer-space: calc(var(--input-bottom) + 84px);
+    }
+
+    .brand-name {
+        font-size: 16.5px;
+    }
+
+    .welcome-screen {
+        padding: 20px 20px 24px;
+    }
+
+    .welcome-logo {
+        width: 54px;
+        height: 54px;
+
+        margin-bottom: 22px;
+
+        border-radius: 16px;
+
+        font-size: 26px;
+    }
+
+    .message-row {
+        width: calc(100% - 28px);
+    }
+
+    .message {
+        max-width: 92%;
+    }
+
+    .input-area {
+        width: calc(100% - 20px);
+    }
+
+    .modal-box {
+        padding: 28px 20px 24px;
+    }
+
+    .setting-buttons button[data-background] {
+        min-width: 72px;
+    }
+
+    /* 16px fields: iOS does not zoom into them on focus */
+    .calc-input-field,
+    .calc-select {
+        font-size: 16px;
+    }
+
+    .calc-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calc-btn {
+        height: 44px;
+
+        font-size: 13.5px;
+    }
+
+    .calc-input {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .brand-name {
+        font-size: 15.5px;
+    }
+
+    .sidebar-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .setting-buttons {
+        gap: 6px;
+    }
+
+    .setting-buttons button[data-background] {
+        min-width: 66px;
+
+        padding: 8px 9px;
+
+        font-size: 12.5px;
+    }
+
+    .calc-btn {
+        height: 42px;
+
+        font-size: 12.5px;
+    }
+
+    .calc-sci-grid {
+        gap: 5px;
+    }
+}
+
+/* short screens (phones on their side): tighter chrome, nothing clipped */
+@media (max-height: 520px) {
+
+    :root {
+        --header-h: 50px;
+        --composer-space: calc(var(--input-bottom) + 76px);
+    }
+
+    .welcome-logo {
+        width: 44px;
+        height: 44px;
+
+        margin-bottom: 14px;
+
+        border-radius: 13px;
+
+        font-size: 21px;
+    }
+
+    .welcome-content h1 {
+        font-size: 26px;
+    }
+
+    .welcome-content > p {
+        margin-top: 8px;
+    }
+
+    .welcome-tagline {
+        margin-top: 16px;
+    }
+
+    .nav-item,
+    .sidebar-action {
+        min-height: 42px;
+    }
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+    transition-delay: 0s !important;
+}
+
+
